@@ -1,11 +1,13 @@
 {
   "name": "IP-axi-to-2apbs",
   "build": {
-    "dockerfile": "../Dockerfile.dev",
-    "context": ".."
+    "dockerfile": "Dockerfile",
+    "context": "."
   },
-  "remoteUser": "dev",
-  "containerUser": "dev",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "remoteUser": "vscode",
   "customizations": {
     "vscode": {
       "extensions": [
@@ -14,7 +16,10 @@
         "redhat.vscode-yaml",
         "ms-python.python",
         "ms-python.vscode-pylance"
-      ]
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/venv/bin/python"
+      }
     }
   },
   "postCreateCommand": "make regress && make check-uvm-mirror",
