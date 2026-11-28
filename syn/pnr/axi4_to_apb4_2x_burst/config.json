@@ -10,9 +10,16 @@
   "CLOCK_PERIOD": 5.0,
   "PNR_SDC_FILE": "dir::../../constraints/axi_apb.sdc",
   "SIGNOFF_SDC_FILE": "dir::../../constraints/axi_apb.sdc",
-  "FP_CORE_UTIL": 40,
+  "FP_CORE_UTIL": 35,
   "//setup": "Setup is judged by syn/pnr/summarize.py (reports SETUP NOT MET + Fmax per corner): the SDC's 5.0 ns is a placeholder target. [\"\"] = LibreLane's setup checker matches no corner ([] would fall back to the PDK default *tt*). Hold keeps LibreLane's default (all corners) and also fails the summary.",
   "SETUP_VIOLATION_CORNERS": [
     ""
-  ]
+  ],
+  "//elec": "Electrical repair (kit default, from the rollout): post-GRT design repair + 40 % slew/cap margins; the first run left max-slew/cap 28/1 on burst at ss (default margins 20 % / 10 %).",
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+  "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+  "//util": "40 -> 35 %: with the 40 % repair margins, global routing failed with overflow (GRT-0116). Placement already showed overflowed tiles at 40 %, so this top routes close to its congestion limit; the extra area is the fix, not GRT_ALLOW_CONGESTION."
 }
