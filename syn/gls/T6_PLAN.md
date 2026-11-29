@@ -10,7 +10,7 @@ the shared sign-off kit.
 | Step | Command | Artifact | Proves |
 |------|---------|----------|--------|
 | **Zero-delay GLS** | `make gls` (`syn/gls/gls.sh`) | `syn/gls/reports/<top>.gls.rpt` | The synthesized generic-gate netlist **simulates correctly**: each block's own self-checking directed testbench passes when driven against the netlist (Yosys `simcells.v`/`simlib.v` model the generic cells), not the RTL. Catches synth/sim mismatch, lost initialization, and X-propagation. |
-| **PPA proxy** | `make ppa` (`syn/ppa/ppa.sh`) | `syn/ppa/reports/<top>.ppa.rpt` | Technology-independent PPA baseline: generic cell count + flop count (area proxy), longest topological logic path / `ltp` (timing proxy). Moves monotonically with real numbers; tracked across revisions. |
+| **PPA proxy** | `make ppa` (`syn/ppa/ppa.sh`) | `syn/ppa/reports/<top>.ppa.rpt` | Technology-independent PPA baseline: generic cell count + flop count (area proxy), longest topological combinational path / `ltp -noff` (timing proxy). Moves monotonically with real numbers; tracked across revisions. |
 
 GLS mechanics (pathfinder notes): `synth` constant-folds the top's parameters away, but
 the directed TBs instantiate the DUT with named parameter overrides (at the RTL
