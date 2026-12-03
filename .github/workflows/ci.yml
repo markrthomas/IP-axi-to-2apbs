@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+# OSS CAD Suite is pinned (2026-11-29, `version:` in each setup step): on 2026-12-03 the latest
+# nightly had no usable linux-x64 package, so every unpinned setup failed with "Unable to get
+# download URL". Bump the pin deliberately, in every workflow at once.
 jobs:
   regress:
     runs-on: ubuntu-latest
@@ -88,6 +91,7 @@ jobs:
         uses: YosysHQ/setup-oss-cad-suite@v3
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}   # authenticated release lookup: avoids the shared-IP API rate limit
+          version: '2026-11-29'   # pinned; bump deliberately
 
       - name: Formal verification — simple bridge (depth 30) + burst bridge (depth 50)
         working-directory: verification/formal
@@ -105,6 +109,7 @@ jobs:
           action: YosysHQ/setup-oss-cad-suite@v3
           with: |
             github-token: ${{ github.token }}
+            version: '2026-11-29'
           attempt_limit: 3
           attempt_delay: 15000
       - name: T1 synthesizability gate (latch-free, both bridge tops)
