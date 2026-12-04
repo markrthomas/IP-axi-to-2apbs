@@ -64,3 +64,5 @@ dist/
 .cache/
 # LibreLane run directories (syn/pnr/run_pnr.sh)
 syn/pnr/*/runs/
+/metrics/_capture/
+/.railway-import/

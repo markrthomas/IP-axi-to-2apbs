@@ -1,0 +1,20 @@
+{
+  "title": "IP-axi-to-2apbs",
+  "rtl": {
+    "dir": "src",
+    "top": "axi4_to_apb4_2x_burst"
+  },
+  "auto": {
+    "design": true,
+    "formal": true,
+    "junit": true,
+    "lcov": true,
+    "resource": true,
+    "swarm": true
+  },
+  "tests": [],
+  "extract": [],
+  "json": [],
+  "estimates": [],
+  "gaps": []
+}
