@@ -1,5 +1,14 @@
 # IP-axi-to-2apbs
 
+<!-- hardware-use-disclaimer -->
+> **Disclaimer: not for use in real hardware as is.** This repository is a design-verification
+> and research project. Its RTL, testbenches and models are based on Arm AMBA AXI4 and APB4. It must not be used
+> in a real hardware project (silicon, FPGA or any shipping product) unless that project meets the
+> requirements of those standards: obtaining the specifications under their terms, and any
+> membership, licensing, compliance or conformance testing and certification the standards
+> bodies require. Passing the tests here does not establish compliance with any standard. The
+> material is provided as is, without warranty of any kind.
+
 IP AXI to 2× APB4 bridge RTL and self-checking testbenches.
 
 ## Architecture
